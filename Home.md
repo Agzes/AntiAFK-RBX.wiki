@@ -2,8 +2,8 @@
 <h5 align="center"> The program for AntiAFK and Multi-Instance in Roblox. </h5>
 
 ## Pages:
-1. Errors With Run -> [{wiki/Errors-With-Run}](https://github.com/Agzes/AntiAFK-RBX/wikiErrors-With-Run)
-2. TipsForUse -> [{wiki/TipsForUse}](https://github.com/Agzes/AntiAFK-RBX/wikiTipsForUse)
+1. Errors With Run -> [{wiki/Errors-With-Run}](https://github.com/Agzes/AntiAFK-RBX/wiki/Errors-With-Run)
+2. TipsForUse -> [{wiki/TipsForUse}](https://github.com/Agzes/AntiAFK-RBX/wiki/TipsForUse)
 
 ## Download:
 [![Download AntiAFK-RBX](https://a.fsdn.com/con/app/sf-download-button)](https://sourceforge.net/projects/antiafk-rbx/files/latest/download)\
