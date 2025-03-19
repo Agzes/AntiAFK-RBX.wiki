@@ -1,5 +1,5 @@
 <h1 align="center" text=70> 👋🏻 | Welcome to AntiAFK-RBX wiki | 📖   </h1>
-<h5 align="center"> The program for AntiAFK and Multi-Instance in Roblox. </h5>
+<div align="center"> The program for AntiAFK and Multi-Instance in Roblox. </div>
 
 ## Pages:
 1. Errors With Run -> [{wiki/Errors-With-Run}](https://github.com/Agzes/AntiAFK-RBX/wiki/Errors-With-Run)
