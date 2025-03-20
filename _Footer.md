@@ -1,1 +1,1 @@
-Pls ⭐ project {} !
+Major Update | Beta v.2.2 Now Released! | [Download](https://github.com/Agzes/AntiAFK-RBX/releases/tag/v.2.2-beta)
