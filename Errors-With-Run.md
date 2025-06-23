@@ -1,7 +1,23 @@
-[<- Back to Wiki](https://github.com/Agzes/AntiAFK-RBX/wiki/)
+<a href="https://github.com/Agzes/AntiAFK-RBX/wiki/"><kbd>
+<- Back to Wiki</kbd></a>
 
-<h1 align="center"> AntiAFK-RBX | Wiki > Errors With Run | 01.01.25 </h1>
+<div align="center">
+<kbd><h1 align="center" text=70> &nbsp; AntiAFK-RBX | Wiki > Errors With Run | 23.06.25 &nbsp;  </h1></kbd>
+</div>
 
-## 1 | `MSVCP140.dll` is missing from your computer
+<br><br>
+
+<div align="center">
+
+<kbd>
+
+# &nbsp; 1 • `MSVCP140.dll` / `***.dll` is missing from your computer &nbsp;
 ![MSVCP140.dll is missing from your computer SCREENSHOT](https://github.com/user-attachments/assets/754a90a6-36fc-4ef0-87b9-6ec14c7de149)
-### Download and install -> [Microsoft Visual C++ 2015 Redistributable Update 3](https://www.microsoft.com/download/details.aspx?id=53587)
+### Download and install -> [**Microsoft Visual C++**](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
+</kbd>
+
+<!--
+Add another here
+-->
+
+</div>
