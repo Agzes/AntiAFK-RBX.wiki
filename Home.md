@@ -1,7 +1,7 @@
 <!-- Welcome widget -->
 <div align="center">
-<kbd><h1 align="center" text=70> 👋🏻 | Welcome to AntiAFK-RBX wiki | 📖   </h1>
-<div align="center"> The program for AntiAFK and Multi-Instance in Roblox. </div><br></kbd>
+<kbd><h1 align="center" text=70> &nbsp; 👋🏻 | Welcome to AntiAFK-RBX wiki | 📖 &nbsp;  </h1>
+<div align="center"> The program for AntiAFK and Multi-Instance in Roblox. <br><br></div><br></kbd>
 </div>
 <!-- Welcome widget -->
 
