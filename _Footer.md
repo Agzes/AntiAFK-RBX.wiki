@@ -1,1 +1,1 @@
-🚀 Beta v.2.2.1b | Minor Fixes | [Download](https://github.com/Agzes/AntiAFK-RBX/releases/tag/v.2.2.1b)
+🚀 Beta v.2.2.2 | Major Update | [Download](https://github.com/Agzes/AntiAFK-RBX/releases/tag/v.2.2.2)
