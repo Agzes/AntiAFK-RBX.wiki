@@ -1,1 +1,1 @@
-🚀 Download AntiAFK-RBX | https://github.com/Agzes/AntiAFK-RBX/releases/tag/latest
+🚀 Download AntiAFK-RBX | https://github.com/Agzes/AntiAFK-RBX/releases/latest
