@@ -12,7 +12,7 @@
 
 `💥` [Errors With Run](https://github.com/Agzes/AntiAFK-RBX/wiki/Errors-With-Run) <br><br>
 `🪢` [Tips For Use](https://github.com/Agzes/AntiAFK-RBX/wiki/Tips-For-Use) <br><br>
-`🛡️` [User‐Safe mode](https://github.com/Agzes/AntiAFK-RBX/wiki/User%E2%80%90Safe-mode) <br>
+`🛡️` [User‐Safe mode](https://github.com/Agzes/AntiAFK-RBX/wiki/User-Safe-mode) <br>
 
 <div align="center"><kbd><kbd>4️⃣</kbd> <kbd>Pages</kbd></kbd></kbd></div></div></div>
 <!-- Pages widget -->
