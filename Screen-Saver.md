@@ -24,13 +24,14 @@ Details:
 - One topmost overlay per connected monitor; the cursor is hidden.
 - Movement: classic diagonal bounce off edges; color cycles through the full hue wheel.
 - A hint panel (_"press X / Esc / Win to close"_) appears at start and after any input, then auto-hides.
-- `Always show Exit` setting keeps the X visible permanently (`SsAlwaysShowText` registry value).
+- `Always show Text` keeps the bouncing label visible permanently without fading (`SsAlwaysShowText`).
+- `Always show Hint & Close` keeps the center hint and top-right **X** close button visible permanently (`SsAlwaysShowHintUI`).
 - Any real input just reveals the hint - only **Esc**, **Win** or clicking **X** stops it (low-level keyboard hook swallows those keys so they don't leak into apps).
 
 ## Where to find
 
-- Main UI: **Misc → Screen Saver** row with `start`/`stop` button and pin toggle.
-- Tray: `Settings → Screen Saver` (+ Always show Exit).
+- Main UI: **Misc → Screen Saver** row with `start`/`stop` button and settings sub-window.
+- Tray: `Settings → Screen Saver` (`Always show Text`, `Always show Hint & Close`).
 - CLI: `--screen-saver on|off`, `--screen-saver-always-show-exit`.
 
 ## Notes

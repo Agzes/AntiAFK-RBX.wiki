@@ -6,7 +6,7 @@
 
 ## Overview
 
-Post short status updates of your farm to a Discord channel. Configure it on the **Webhook** page of the main window (or tray `Discord Webhook` submenu).
+Post short status updates of your farm to a Discord channel. Configure it on the **Webhook** page of the main window (or tray `Discord Webhook` submenu) in **Advanced Mode** (webhook notifications are paused while Simple Mode is active).
 
 ## Supported events
 

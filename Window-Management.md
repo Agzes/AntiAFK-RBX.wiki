@@ -66,11 +66,13 @@ CLI: `--restore-window off|foreground|alttab|smart`.
 
 ## Do Not Sleep
 
-Prevents Windows from sleeping/idling the display while farming:
+Prevents Windows from sleeping/idling the display while farming in **Advanced Mode** (paused while Simple Mode is active):
 
-- ON → `SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED)`
-- OFF → back to normal
+- ON -> `PowerCreateRequest` / `PowerSetRequest` (`PowerRequestSystemRequired` + `PowerRequestDisplayRequired`)
+- OFF -> `PowerClearRequest`
 - Toggle only; no scheduling. Registry `DoNotSleep`; CLI `--do-not-sleep on|off`.
+
+Note: `Hide/Show Roblox`, `Opacity (70%)`, `Auto-Mute Roblox`, and `Do Not Sleep` are paused while **Simple Mode** is active (saved settings are preserved).
 
 ## Close All Roblox
 

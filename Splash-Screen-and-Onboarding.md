@@ -34,7 +34,7 @@ In the modern UI the splash is drawn **inside** the main window as a startup ove
 
 ## First Welcome
 
-Shown once on first launch (`FirstWelcomeShown`), reopenable anytime via tray `Show First Welcome`. Single page containing:
+Shown once on first launch (`FirstWelcomeShown`), reopenable anytime via tray `Show Welcome Tour`. Single page containing:
 
 - Brand header ("Welcome to **AntiAFK-RBX V4**").
 - **How to Use**: 1. Open AntiAFK-RBX → 2. Configure settings → 3. Open Roblox → 4. Press Start.
@@ -47,9 +47,9 @@ Shown once on first launch (`FirstWelcomeShown`), reopenable anytime via tray `S
 
 Opened from the tray links submenu. Contains the version, description, MIT license note, animated **Check for Updates** line (gray = checking, orange = update found, teal = up to date, red = error), and GitHub / SourceForge buttons.
 
-## Preview build info
+## Welcome to v4 & Preview build info
 
-Pre-release builds show a `PREVIEW` badge in the title bar and auto-open an _About this build_ overlay once per version: what a preview is, known issues link, reporting guidelines, changelog link. Suppressed afterwards until the next new version (`PreviewAlphaNotify` flag).
+When upgrading from **v3.x**, v4.0.0 auto-opens the **Welcome to AntiAFK-RBX v4** changelog overlay once (`V4WelcomeShown` detects existing v3 registry keys like `FishstrapSupport` / `TutorialShown`), and it can be reopened anytime from `Tray -> AntiAFK-RBX by Agzes -> What's New in v4` or by clicking `v.4.0.0 • Stable` in the footer. Pre-release builds also show a `PREVIEW` badge in the title bar and auto-open an _About this build_ overlay once per version (`PreviewAlphaNotify` flag).
 
 ---
 

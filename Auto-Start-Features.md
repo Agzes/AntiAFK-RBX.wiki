@@ -69,13 +69,13 @@ Useful in multi-instance setups when you play one client while others are farmed
 
 ## Where to find
 
-| Feature      | Main UI                          | Tray                           |
-| ------------ | -------------------------------- | ------------------------------ |
-| Auto-start   | Auto+Utils → Auto-start Anti-AFK | Settings → Auto-Start Anti-AFK |
-| I can forget | Misc → I can forget              | Settings → I can forget        |
-| Skip active  | Misc → Skip active               | Settings → Skip active         |
+| Feature      | Main UI                                | Tray                            |
+| ------------ | -------------------------------------- | ------------------------------- |
+| Auto-start   | Auto+Utils -> Auto-start Anti-AFK      | Settings -> Auto-Start Anti-AFK |
+| I can forget | Misc -> I can forget                   | Settings -> I can forget        |
+| Skip active  | Simple Mode tile / Misc -> Skip active | Settings -> Skip active         |
 
-All three are dimmed while [Simple Mode](Main-UI) is on.
+`Skip active` remains available in [Simple Mode](Main-UI) (as a grid tile and in the Simple Mode tray menu), while `Auto-start` and `I can forget` are **Advanced Mode** features (paused while Simple Mode is active).
 
 ---
 

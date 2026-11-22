@@ -24,12 +24,13 @@ flowchart TD
 
 ### Page 0 - General
 
-`Interval` dropdown (+ play button = Test action) • `Action` dropdown (+ gear = delays) • `Multi-Instance bypass` toggle (+ mutex status chip, gear = [Multi-Instance Delay](Multi-Instance)) • `Macros` row (open wizard, clock = Interval Macros toggle) • `Instance Manager` row • `Timings` row (live overlay) • `Simple Mode` toggle.
+Full-width `Switch to Simple Mode` bar at the top (below tabs, above `Interval`) • `Interval` dropdown (+ play button = Test action) • `Action` dropdown (+ gear = delays) • `Multi-Instance bypass` toggle (+ mutex status chip, gear = [Multi-Instance Delay](Multi-Instance)) • `Macros` row (open wizard, clock = Interval Macros toggle) • `Instance Manager` row • `Timings` row (live overlay).
 Bottom banners: **Update Available**, **mutex banner** (error/success), **Discord/announcement banner**.
+Shared bottom bar: **Wiki** (left), version or live AFK status (center), **Support** (right, hidden while Anti-AFK is running). While Anti-AFK runs, the **Start / Stop** button shows the detected instance count on the left (`1 Instance` / `N Instances` on hover) and next-action countdown on the right (`Next action in MM:SS` on hover).
 
 ### Page 1 - Auto+Utils
 
-Toggles with inline buttons: `Auto-start Anti-AFK`, `Auto-Reconnect` (+manual check +interval gear → sub-window), `Reset in all (Esc+R+Enter)` (+run now), `Hide/Show Roblox` (+Show +Hide buttons), `Enable Opacity (70%)` (+session opacity toggle), `Grid Roblox*` (+settings +snap now), `Mute Roblox` (+session mute toggle +unmute-on-focus), `Auto FPS Capper (CPU Limiter)` (+session FPS capper toggle +gear → settings panel), `Auto RAM Cleaner` (+clean now +session runtime toggle +gear → sub-window).
+Toggles with inline buttons: `Auto-start Anti-AFK`, `Auto-Reconnect` (+manual check +interval gear -> sub-window), `Auto Reset (Esc+R+Enter)` (+run now), `Hide/Show Roblox` (+Show +Hide buttons), `Enable Opacity (70%)` (+pencil to set Opacity % +session opacity toggle), `Grid Roblox` (+settings +snap now), `Auto-Mute Roblox` (+session mute toggle +unmute-on-focus), `FPS Capper (CPU Limiter)` (+session FPS capper toggle +gear -> settings panel), `RAM Cleaner` (+clean now +session runtime toggle +gear -> sub-window).
 _Note: In Auto+Utils, main row toggles configure automatic engagement upon Anti-AFK start/stop, whereas the compact icon buttons act as independent runtime toggles for the current session without requiring Anti-AFK to be active._
 
 ### Page 2 - Misc
@@ -38,7 +39,7 @@ _Note: In Auto+Utils, main row toggles configure automatic engagement upon Anti-
 
 ### Page 3 - Advanced
 
-`User Interface` row (gear opens the interface preferences panel: splash, acrylic, animations, notifications, on-top, corners) • `Status Bar*` (+pin-to-primary-monitor, top/bottom, settings gear) • `Custom Process Search` (+names gear + exclude-builtin) • `User-Safe Mode` dropdown • `Action Delays & Repeats` row • `Hotkey` row (combo + pencil + enable switch) • red **Reset All Settings** button.
+`User Interface` row (gear opens the interface preferences panel: splash, acrylic, animations, notifications, on-top, corners, hide General rows) • `Status Bar` (+pin-to-primary-monitor, top/bottom, settings gear) • `Custom Process Search` (+names gear + exclude-builtin) • `User-Safe Mode` dropdown • `Action Delays & Repeats` row • `Hotkey` row (combo + pencil + enable switch) • `Switch to Simple Mode` row • red **Reset All Settings** button.
 
 The former Advanced dropdowns moved into their own sub-windows: **Multi-Instance Delay** (gear on the General page Multi-Instance row), **RAM Cleaner** and **Reconnect Interval** (gear icons on the Auto+Utils page).
 
@@ -54,23 +55,29 @@ Enable toggle → URL input → `Paste | Clear | Send Test` → scrollable event
 
 Panels slide over the content with a crossfade; the Start button morphs into `BACK`.
 
-| Panel                   | Opens from                      | Contains                                                                                                                                              |
-| ----------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Grid Settings           | Page 1 gear / tray              | mode dropdown (Auto fit / fixed size / columns / rows / width / height), spacing, force-small, all-monitors, 4:3 ratio, grid [hotkey](Global-Hotkeys) |
-| Multi-Instance Delay    | General gear / tray             | presets 0-10 s or custom ms pause between windows                                                                                                     |
-| RAM Cleaner             | Page 1 gear / tray              | mode dropdown, cycle time, RAM limit                                                                                                                  |
-| Reconnect Interval      | Page 1 gear / tray              | Off (main cycle) / 30 s - 10 min / custom seconds                                                                                                     |
-| User Interface          | Page 3 gear                     | 6 toggles: Disable Splash-Screen / Acrylic Blur / UI Animations / Tray Notifications, Keep Window On Top, Disable Rounded Corners                     |
-| Status Bar Settings     | Page 3 gear                     | icon/brand + 5 event toggles                                                                                                                          |
-| Action Delays & Repeats | General gear / Advanced         | preset + 4 numeric dropdowns                                                                                                                          |
-| FPS Capper              | Page 1 gear                     | mode, FPS preset, CPU %, period, unlock-on-focus                                                                                                      |
-| Timings                 | General row                     | live countdowns & counters                                                                                                                            |
-| About / Preview info    | auto once per pre-release build | build notes, known issues, links                                                                                                                      |
-| Macros wizard           | General → Macros                | record flow ([Macros](Macros))                                                                                                                        |
+| Panel                   | Opens from                    | Contains                                                                                                                                              |
+| ----------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Grid Settings           | Page 1 gear / tray            | mode dropdown (Auto fit / fixed size / columns / rows / width / height), spacing, force-small, all-monitors, 4:3 ratio, grid [hotkey](Global-Hotkeys) |
+| Multi-Instance Delay    | General gear / tray           | presets 0-10 s or custom ms pause between windows                                                                                                     |
+| RAM Cleaner             | Page 1 gear / tray            | mode dropdown, cycle time, RAM limit                                                                                                                  |
+| Reconnect Interval      | Page 1 gear / tray            | Off (main cycle) / 30 s - 10 min / custom seconds                                                                                                     |
+| User Interface          | Page 3 gear                   | 6 toggles: Disable Splash-Screen / Acrylic Blur / UI Animations / Tray Notifications, Keep Window On Top, Disable Rounded Corners                     |
+| Status Bar Settings     | Page 3 gear                   | icon/brand + 5 event toggles                                                                                                                          |
+| Action Delays & Repeats | General gear / Advanced       | preset + 4 numeric dropdowns                                                                                                                          |
+| FPS Capper              | Page 1 gear                   | mode, FPS preset, CPU %, period, unlock-on-focus                                                                                                      |
+| Timings                 | General row                   | live countdowns & counters                                                                                                                            |
+| Welcome / Preview info  | auto once on v4 / pre-release | v4.0.0 changelog / build notes, known issues, links                                                                                                   |
+| Macros wizard           | General -> Macros             | record flow ([Macros](Macros))                                                                                                                        |
 
 ## Simple Mode
 
-A one-toggle decluttering layer: advanced rows are dimmed and clicking them jumps to the Simple Mode switch instead. Hidden: Hide/Show, Opacity, Grid, Mute, Auto Reset, Restore Window, I can forget, Skip active, Bloxstrap integration, Instance Manager, Custom Process Search, Multi-Instance delay, Action Delays, Hotkey. Kept visible: interval/action, User-Safe, auto-start/reconnect, multi-instance bypass, Do Not Sleep, FPS capper, RAM cleaner, Status Bar rows, basic webhook.
+Simple Mode is enabled **by default** on fresh installs (`SimpleMode = 1`) and replaces the 6-tab layout with a compact, 2-column bento tile UI:
+
+- **Header**: `Simple Mode` title and an **Advanced Mode** button to switch to the full 6-tab interface.
+- **Top row**: **Interval** and **Action** dropdown cards (excluding `Macros Only`).
+- **Grid tiles**: **Multi-Instance Bypass** (with clickable mutex status badge), **Auto-Reconnect**, **FPS Capper** (gear opens quick settings popup), **RAM Cleaner** (gear opens quick settings popup), **Skip Active**, and **User-Safe** (`Off` / `Legacy` / `Beta` dropdown).
+- **Bottom area**: **Update Available** (when present), **Announcement / Join our Discord** banner, and the shared bottom bar (`Wiki`, version / live status, `Support`, `Start`/`Stop`).
+- **Advanced feature pause**: Switching into Simple Mode pauses active Advanced-only features (`Auto-start`, `Auto Reset`, `Hide/Show`, `Opacity`, `Grid`, `Auto-Mute`, `Do Not Sleep`, `Discord Webhook`, `Interval Macros`, `Macros Only`, `I Can Forget`) without erasing their saved settings, and prompts with a confirmation list if any of them are enabled.
 
 ## Legacy UI mode
 
@@ -79,9 +86,9 @@ A one-toggle decluttering layer: advanced rows are dimmed and clicking them jump
 ## Design internals
 
 - **Dark theme everywhere:** immersive dark title bars via `DwmSetWindowAttribute`, dark native menus (`SetPreferredAppMode`), custom-drawn message boxes, acrylic backdrop.
-- **Animations:** exponential smoothing scaled by measured frame time - identical feel on 30/60/144 Hz displays.
-- **DPI:** process is Per-Monitor-V2 aware; fonts and metrics are computed per monitor at window creation.
-- **Help:** every row has a `?` chip opening an explanation dialog - the docs live inside the app too.
+- **Animations:** exponential smoothing scaled by measured frame time - identical feel on 30/60/144 Hz displays, including animated crossfades between Simple Mode and Advanced Mode.
+- **DPI:** process uses `GDI-Scaled` DPI awareness (`SetProcessDpiAwarenessContext((HANDLE)-5)`); main UI fonts and layout scale from system DPI (`GetDpiForSystem`), while the Status Bar scales per monitor (`GetDpiForMonitor`).
+- **Help:** every row/tile has a `?` chip opening an explanation dialog - the docs live inside the app too.
 
 ---
 

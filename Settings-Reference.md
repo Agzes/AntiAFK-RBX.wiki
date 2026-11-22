@@ -19,19 +19,19 @@ Editing by hand: close the app first (it saves on exit), change values, start ag
 
 ## Core anti-AFK
 
-| Key                 | Default | Meaning / range                                                      |
-| ------------------- | ------- | -------------------------------------------------------------------- |
-| `SelectedTime`      | 540     | interval, seconds (1 - 86400 persisted; UI dialog allows up to 1200) |
-| `SelectedAction`    | 1       | 0 Space, 1 W/S, 2 Zoom, 3 Random*, 4 Macros Only                     |
-| `UserSafeMode`      | 2       | 0 Off, 1 Legacy (Keys/Clicks), 2 Beta (All Input)                    |
-| `AutoStartAfk`      | 0       | auto-start when Roblox appears                                       |
-| `AfkReminder`       | 0       | "I can forget" 18/19-min smart auto-start                            |
-| `SkipActive`        | 0       | skip windows with input < 3 s ago                                    |
-| `ActionPreset`      | 0       | 0 Default, 1 Safe, 2 Custom                                          |
-| `PreActionDelay`    | 55      | ms before action per window (0 - 10000)                              |
-| `KeyPressDelay`     | 25      | ms key hold time (1 - 5000)                                          |
-| `PostActionDelay`   | 55      | ms after action (0 - 10000)                                          |
-| `ActionRepeatCount` | 3       | repeats per window (1 - 100)                                         |
+| Key                 | Default | Meaning / range                                            |
+| ------------------- | ------- | ---------------------------------------------------------- |
+| `SelectedTime`      | 540     | interval, seconds (1 - 1200; normalized on load and CLI)   |
+| `SelectedAction`    | 5       | 0 Space, 1 W/S, 2 Zoom, 3 Random, 4 Macros Only, 5 <- / -> |
+| `UserSafeMode`      | 2       | 0 Off, 1 Legacy (Keys/Clicks), 2 Beta (All Input)          |
+| `AutoStartAfk`      | 0       | auto-start when Roblox appears                             |
+| `AfkReminder`       | 0       | "I can forget" 18/19-min smart auto-start                  |
+| `SkipActive`        | 0       | skip windows with input < 3 s ago                          |
+| `ActionPreset`      | 0       | 0 Default, 1 Safe, 2 Custom                                |
+| `PreActionDelay`    | 55      | ms before action per window (0 - 10000)                    |
+| `KeyPressDelay`     | 25      | ms key hold time (1 - 5000)                                |
+| `PostActionDelay`   | 55      | ms after action (0 - 10000)                                |
+| `ActionRepeatCount` | 3       | repeats per window (1 - 100)                               |
 
 ## Window management
 
@@ -48,7 +48,7 @@ Editing by hand: close the app first (it saves on exit), change values, start ag
 | `GridKeepAspectRatio`                       | 1         | clamp cells to 4:3                                                |
 | `GridFixedWinW` / `GridFixedWinH`           | 800 / 600 | fixed cell size (100 - 4000 px)                                   |
 | `GridFixedCols` / `GridFixedRows`           | 2 / 2     | fixed counts (1 - 20)                                             |
-| `GridSpacingBetween` / `GridSpacingBorders` | 7 / 8     | spacing px (0 - 200)                                              |
+| `GridSpacingBetween` / `GridSpacingBorders` | 0 / 0     | spacing px (0 - 200)                                              |
 | `DoNotSleep`                                | 0         | block system sleep/display off                                    |
 
 ## Multi-instance & automation
@@ -64,19 +64,20 @@ Editing by hand: close the app first (it saves on exit), change values, start ag
 
 ## Performance & audio
 
-| Key                  | Default | Meaning / range                                 |
-| -------------------- | ------- | ----------------------------------------------- |
-| `FpsLimit`           | 0       | FPS target cap, 0 = off (0 - 60)                |
-| `CpuLimitMode`       | 0       | 0 = FPS target mode, 1 = CPU-% (BES-style) mode |
-| `CpuLimitPercent`    | 90      | freeze duty %, CPU mode (1 - 99)                |
-| `CpuLimitPeriod`     | 100     | cycle period ms, CPU mode (10 - 200)            |
-| `UnlockFpsOnFocus`   | 0       | disable cap while a client is focused           |
-| `RamCleanerEnabled`  | 0       | auto-start RAM Cleaner with Anti-AFK            |
-| `RamCleanerMode`     | 0       | 0 Time Cycle, 1 Smart Clean, 2 Hybrid           |
-| `RamCleanerInterval` | 120     | Time mode interval, sec (1 - 86400)             |
-| `RamCleanerLimit`    | 500     | Smart mode threshold, MB (50 - 16384)           |
-| `AutoMute`           | 0       | mute Roblox audio sessions                      |
-| `UnmuteOnFocus`      | 0       | unmute only the focused client                  |
+| Key                    | Default | Meaning / range                                 |
+| ---------------------- | ------- | ----------------------------------------------- |
+| `FpsLimit`             | 0       | FPS target cap, 0 = off (0 - 60)                |
+| `CpuLimitMode`         | 0       | 0 = FPS target mode, 1 = CPU-% (BES-style) mode |
+| `CpuLimitPercent`      | 90      | freeze duty %, CPU mode (1 - 99)                |
+| `CpuLimitPeriod`       | 100     | cycle period ms, CPU mode (10 - 200)            |
+| `UnlockFpsOnFocus`     | 0       | disable cap while a client is focused           |
+| `RamCleanerEnabled`    | 0       | auto-start RAM Cleaner with Anti-AFK            |
+| `RamCleanerMode`       | 2       | 0 Time Cycle, 1 Smart Clean, 2 Hybrid           |
+| `RamCleanerInterval`   | 300     | Time mode interval, sec (1 - 86400)             |
+| `RamCleanerLimit`      | 750     | Smart mode threshold, MB (50 - 16384)           |
+| `GlobalOpacityPercent` | 70      | global Roblox opacity %, range 5 - 100          |
+| `AutoMute`             | 0       | mute Roblox audio sessions                      |
+| `UnmuteOnFocus`        | 0       | unmute only the focused client                  |
 
 ## Targeting
 
@@ -144,7 +145,7 @@ Editing by hand: close the app first (it saves on exit), change values, start ag
 | ------------------------------------- | ------- | ------------------------------------------------- |
 | `AutoUpdate`                          | 1       | update/announcement checker                       |
 | `UseLegacyUI`                         | 0       | tray-only legacy interface                        |
-| `SimpleMode`                          | 0       | simplified UI                                     |
+| `SimpleMode`                          | 1       | simplified UI (enabled by default)                |
 | `DisableSplash`                       | 0       | skip splash screen and startup overlay            |
 | `DisableAcrylic`                      | 0       | solid dark background instead of acrylic blur     |
 | `DisableAnimations`                   | 0       | instant Main UI transitions                       |
@@ -152,11 +153,17 @@ Editing by hand: close the app first (it saves on exit), change values, start ag
 | `KeepWindowOnTop`                     | 0       | main window always on top                         |
 | `DisableWindowCorners`                | 0       | square corners instead of rounded Win11 style     |
 | `BloxstrapIntegration`                | 0       | launcher integration flag                         |
-| `SsAlwaysShowText`                    | 0       | screen saver always shows Exit hint               |
+| `SsAlwaysShowText`                    | 0       | screen saver always shows bouncing text           |
+| `SsAlwaysShowHintUI`                  | 0       | screen saver always shows hint + X close button   |
+| `UiHideNextActionText`                | 0       | hide Next Action row on General                   |
+| `UiHideInstancesText`                 | 0       | hide Instances row on General                     |
+| `UiHideSimpleModeSwitch`              | 0       | hide Switch to Simple Mode row on General         |
 | `TutorialShown` / `FirstWelcomeShown` | 0 / 0   | onboarding flags                                  |
+| `V4WelcomeShown`                      | 1       | v4 welcome shown flag (0 when upgrading from v3)  |
 | `PreviewAlphaNotify`                  | 0       | preview-build info overlay shown for this version |
+| `SavedInstanceSettings`               | `""`    | serialized Instance Manager per-client settings   |
 
-The six `Disable*` / `KeepWindowOnTop` toggles are the **Advanced → User Interface** sub-window; acrylic and corners apply immediately, splash on next launch.
+The nine `Disable*` / `KeepWindowOnTop` / `UiHide*` toggles are the **Advanced → User Interface** sub-window; acrylic, corners, and row visibility apply immediately, splash on next launch.
 
 ## Instance presets format
 

@@ -21,9 +21,9 @@ flowchart LR
 1. Open the official [GitHub Releases](https://github.com/Agzes/AntiAFK-RBX/releases) page.
 2. Download the `.exe` file from the newest release.
 3. **Only** download from GitHub or SourceForge. The program has no other website - any other site offering "AntiAFK-RBX" is fake.
-4. If Windows shows _"Windows protected your PC"_ - this appears because the program is not digitally signed, not because it is a virus. Click **More info → Run anyway**. Paranoid? Compile it yourself ([How To Compile](How-To-Compile)) or check the [VirusTotal discussion](https://github.com/Agzes/AntiAFK-RBX/issues/32).
+4. If Windows shows _"Windows protected your PC"_ - this appears because the program is not digitally signed, not because it is a virus. Click **More info -> Run anyway**. Paranoid? Compile it yourself ([How To Compile](How-To-Compile)) or check the [VirusTotal discussion](https://github.com/Agzes/AntiAFK-RBX/issues/32).
 
-> Error like _"MSVCP140.dll is missing"_? Install the free [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) once, and the program will start. Details: [Errors With Run](Errors-With-Run).
+> Error like _"MSVCP140.dll is missing"_? Install [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) once, and the program will start. Details: [Errors With Run](Errors-With-Run).
 
 ## Step 2 - First launch
 
@@ -42,28 +42,30 @@ The tray icon color tells you everything:
 
 ## Step 3 - Look around (2 minutes)
 
-Reopen the main window anytime by **left-clicking the tray icon**. There are six tabs, but for basic use you only need the first one:
+Reopen the main window anytime by **left-clicking the tray icon**. By default, v4.0.0 starts in **Simple Mode** - a clean 2-column grid with only the 8 essential controls (**Interval**, **Action**, **Multi-Instance Bypass**, **Auto-Reconnect**, **FPS Capper**, **RAM Cleaner**, **Skip Active**, **User-Safe**).
+
+Need full control? Click **Advanced Mode** in the top-right header to open the 6-tab interface:
 
 | Tab         | What it is                                   | Needed now? |
 | ----------- | -------------------------------------------- | ----------- |
-| **General** | interval, action type, macros, start button  | ✅ yes      |
+| **General** | interval, action type, macros, start button  | yes         |
 | Auto+Utils  | extra automations (reconnect, mute, grid...) | later       |
 | Misc        | updates, screen saver, backups               | later       |
 | Advanced    | fine-tuning for experienced users            | later       |
 | Statistics  | what the program has done for you            | curiosity   |
 | Webhook     | Discord notifications                        | later       |
 
-Do not worry about changing things - every row has a **`?` help button**, and _Simple Mode_ hides advanced stuff automatically.
+Do not worry about changing things - every option has a **`?` help button**, and you can switch back anytime via **Switch to Simple Mode** at the top of General.
 
 ## Step 4 - The settings that matter (or why defaults are fine)
 
 For basic AFK farming you do not need to change anything. The three important things are already set well:
 
-| Setting        | Where                     | Default       | What it means                                                                    |
-| -------------- | ------------------------- | ------------- | -------------------------------------------------------------------------------- |
-| Interval       | General → Interval        | **9 minutes** | how often the program "touches" Roblox so it does not kick you                   |
-| Action         | General → Action          | **W/S**       | the harmless movement it performs                                                |
-| User-Safe Mode | Advanced → User-Safe Mode | **Beta**      | the program **waits while you are using the PC** and acts only when you are away |
+| Setting        | Where                  | Default       | What it means                                                                    |
+| -------------- | ---------------------- | ------------- | -------------------------------------------------------------------------------- |
+| Interval       | Simple Mode / General  | **9 minutes** | how often the program "touches" Roblox so it does not kick you                   |
+| Action         | Simple Mode / General  | **`<- / ->`** | taps Left and Right arrows so Roblox resets the idle timer                       |
+| User-Safe Mode | Simple Mode / Advanced | **Beta**      | the program **waits while you are using the PC** and acts only when you are away |
 
 That's it. Really. You are ready.
 

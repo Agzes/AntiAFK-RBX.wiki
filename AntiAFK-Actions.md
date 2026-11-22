@@ -10,24 +10,26 @@ Every cycle the engine "touches" each Roblox window with a harmless in-game acti
 
 ## Available actions
 
-| Action          | What is sent                                        | Notes                                                                         |
-| --------------- | --------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `Space (Jump)`  | `VK_SPACE` press                                    | classic jump                                                                  |
-| `W/S` (default) | `W` press, then `S` press                           | walks forward/back - character stays in place                                 |
-| `Zoom (I/O)`    | `I` then `O` presses                                | camera zoom-in + zoom-out                                                     |
-| `Random*`       | one of the above, chosen randomly                   | a new pick per window per cycle; all repeats of that window use the same pick |
-| `Macros Only`   | runs your cooldown [macros](Macros) instead of keys | see guard note below                                                          |
+| Action              | What is sent                                        | Notes                                                                         |
+| ------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `<- / ->` (default) | `VK_LEFT` press, then `VK_RIGHT` press              | taps Left then Right arrows; minimal in-game impact                           |
+| `Space (Jump)`      | `VK_SPACE` press                                    | classic jump                                                                  |
+| `W/S`               | `W` press, then `S` press                           | walks forward/back - character stays in place                                 |
+| `Zoom (I/O)`        | `I` then `O` presses                                | camera zoom-in + zoom-out                                                     |
+| `Random`            | one of Space / W/S / Zoom / Arrows, chosen randomly | a new pick per window per cycle; avoids repeating the same pick consecutively |
+| `Macros Only`       | runs your cooldown [macros](Macros) instead of keys | Advanced Mode only; see guard note below                                      |
 
-- UI: **General → Action** dropdown, tray `Set Action`, or CLI `--set-action space|ws|zoom|random`.
-- Keys are sent with `keybd_event` including the scancode, to the **focused** window only - the engine focuses each window right before acting.
+- UI: **Simple Mode / General -> Action** dropdown, tray `Set Action`, or CLI `--set-action space|ws|zoom|arrows|random|macros`.
+- Keys are sent with `keybd_event` including the scancode, to the **focused** window only - the engine focuses each window right before acting, and always sends `KEYEVENTF_KEYUP` for a pressed key even if focus changes mid-press.
 
 ```mermaid
 flowchart TD
     A["AntiAFK_Action called for window W"] --> B{"Action setting"}
+    B -- "Arrows (<- / ->)" --> AR["LEFT down/up > delay > RIGHT down/up"]
     B -- "Space" --> C["SPACE down > wait key delay > SPACE up"]
     B -- "W/S" --> D["W down/up > W-S gap > S down/up"]
     B -- "Zoom" --> E["I down/up > O down/up"]
-    B -- "Random" --> F["Pick 0..2 once per window then act like Space / WS / Zoom"]
+    B -- "Random" --> F["Pick Space / W/S / Zoom / Arrows once per window"]
     B -- "Macros Only" --> G["Execute cooldown macros (no key presses)"]
 ```
 

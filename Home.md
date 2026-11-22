@@ -30,13 +30,13 @@
 
 ## ⚡ Quick start
 
-1. Run `AntiAFK-RBX.exe` - on first launch a **welcome screen** explains the basics.
-2. Open Roblox, then press **Start** in the main window.
-3. Recommended defaults: interval **9 minutes**, action **W/S**, User-Safe mode **Beta**.
+1. Run `AntiAFK-RBX.exe` - on first launch a **welcome screen** explains the basics and opens **Simple Mode** by default.
+2. Open Roblox, then press **Start** in the main window (use **Advanced Mode** in the header for all 6 tabs).
+3. Recommended defaults: interval **9 minutes**, action **`<- / ->`**, User-Safe mode **Beta**.
 
 > New to the app? Follow the step-by-step [**Getting Started**](Getting-Started) guide - from download to everyday use and updating.
 
-> If the app does not start and reports `MSVCP140.dll is missing`, install the [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) - see [Errors With Run](Errors-With-Run).
+> Error like _"MSVCP140.dll is missing"_? Install [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) once (see [Errors With Run](Errors-With-Run)).
 
 <!-- Quick start -->
 
@@ -47,12 +47,12 @@
 
 ### 💥 Core anti-AFK
 
-| Page                                       | Feature                                                                                      |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| [Anti-AFK Engine](AntiAFK-Core-Engine)     | Main cycle, intervals, start/stop lifecycle, auto-stop                                       |
-| [Actions & Delays](AntiAFK-Actions)        | Space / W+S / Zoom / Random / Macros Only, delays, repeats, presets, Auto Reset, Test action |
-| [User-Safe Mode](User-Safe-Mode)           | Pauses actions while you are active (Off / Legacy / Beta)                                    |
-| [Auto-Start Features](Auto-Start-Features) | Auto-start at launch, "I can forget" smart auto-start, Skip Active                           |
+| Page                                       | Feature                                                                                                  |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| [Anti-AFK Engine](AntiAFK-Core-Engine)     | Main cycle, intervals, start/stop lifecycle, auto-stop                                                   |
+| [Actions & Delays](AntiAFK-Actions)        | `<- / ->` / Space / W+S / Zoom / Random / Macros Only, delays, repeats, presets, Auto Reset, Test action |
+| [User-Safe Mode](User-Safe-Mode)           | Pauses actions while you are active (Off / Legacy / Beta)                                                |
+| [Auto-Start Features](Auto-Start-Features) | Auto-start at launch, "I can forget" smart auto-start, Skip Active                                       |
 
 ### 🤖 Automation
 

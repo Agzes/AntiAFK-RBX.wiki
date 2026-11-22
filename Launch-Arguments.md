@@ -40,15 +40,15 @@ flowchart TD
 
 ## Anti-AFK core
 
-| Argument                                                                                                                | Values                              |
-| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| `--start-afk`                                                                                                           | start protection immediately        |
-| `--set-interval <sec>`                                                                                                  | seconds                             |
-| `--set-action <a>`                                                                                                      | `space` / `ws` / `zoom` / `random*` |
-| `--user-safe <m>`                                                                                                       | `off` / `legacy` / `beta`           |
-| `--action-preset <p>`                                                                                                   | `default` / `safe` / `custom`       |
-| `--action-delay-pre <ms>` (0-10000), `--action-delay-key <ms>` (1-5000), `--action-delay-post <ms>` (0-10000) [persist] | sets preset to custom               |
-| `--action-repeat <n>` (1-100) [persist]                                                                                 | repeats per window                  |
+| Argument                                                                                                                | Values                                                   |
+| ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `--start-afk`                                                                                                           | start protection immediately                             |
+| `--set-interval <sec>`                                                                                                  | seconds (`1-1200`)                                       |
+| `--set-action <a>`                                                                                                      | `space` / `ws` / `zoom` / `arrows` / `random` / `macros` |
+| `--user-safe <m>`                                                                                                       | `off` / `legacy` / `beta`                                |
+| `--action-preset <p>`                                                                                                   | `default` / `safe` / `custom`                            |
+| `--action-delay-pre <ms>` (0-10000), `--action-delay-key <ms>` (1-5000), `--action-delay-post <ms>` (0-10000) [persist] | sets preset to custom                                    |
+| `--action-repeat <n>` (1-100) [persist]                                                                                 | repeats per window                                       |
 
 ## Automation & windows
 
@@ -87,13 +87,13 @@ flowchart TD
 
 ## Targeting & hotkeys
 
-| Argument                            | Values                                   |
-| ----------------------------------- | ---------------------------------------- |
-| `--custom-process-search [on\|off]` | redirect targeting                       |
-| `--custom-process-names "<n1;n2>"`  | semicolon list                           |
-| `--custom-process-exclude-builtin`  | stop targeting Roblox                    |
-| `--hotkey [on\|off]`                | master hotkey switch                     |
-| `--hotkey-bind "<combo>"`           | e.g. `"Ctrl+Shift+F9"` - also enables it |
+| Argument                                     | Values                                   |
+| -------------------------------------------- | ---------------------------------------- |
+| `--custom-process-search [on\|off]`          | redirect targeting                       |
+| `--custom-process-names "<n1;n2>"`           | semicolon- or comma-separated list       |
+| `--custom-process-exclude-builtin [on\|off]` | stop targeting built-in Roblox names     |
+| `--hotkey [on\|off]`                         | master hotkey switch                     |
+| `--hotkey-bind "<combo>"`                    | e.g. `"Ctrl+Shift+F9"` - also enables it |
 
 ## Screen saver
 

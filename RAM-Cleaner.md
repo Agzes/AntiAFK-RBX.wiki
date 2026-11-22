@@ -12,9 +12,9 @@ Long-running Roblox clients accumulate working-set memory. The RAM Cleaner perio
 
 | Mode          | Registry value | Cleans when                                                                        |
 | ------------- | -------------- | ---------------------------------------------------------------------------------- |
-| `Time Cycle`  | 0              | every N seconds (default **120 s**, range 1 - 86400)                               |
-| `Smart Clean` | 1              | any Roblox process exceeds the MB threshold (default **500 MB**, range 50 - 16384) |
-| `Hybrid`      | 2              | time **or** threshold, whichever first                                             |
+| `Time Cycle`  | 0              | every N seconds (default **300 s**, range 1 - 86400)                               |
+| `Smart Clean` | 1              | any Roblox process exceeds the MB threshold (default **750 MB**, range 50 - 16384) |
+| `Hybrid`      | 2 (default)    | time **or** threshold, whichever first                                             |
 
 A background thread ticks every ~5 seconds and evaluates the rule.
 
@@ -37,15 +37,15 @@ flowchart TD
 
 ## Where to configure
 
-- Main UI: **Auto+Utils → RAM Cleaner** toggle (auto-start flag), gear icon opens the **RAM Cleaner** sub-window (mode dropdown, cycle time, RAM limit); broom button cleans immediately.
-- Tray: `Settings → RAM Cleaner` - enable, auto-start with AntiAFK, mode radios, interval and limit dialogs.
+- Main UI: in **Simple Mode**, the **RAM Cleaner** tile toggles auto-start and its gear opens a quick settings popup (`Clean RAM Now`, modes, interval, limit, `More settings...`). In **Advanced Mode**, **Auto+Utils -> RAM Cleaner** has the auto-start toggle, a runtime toggle button, a gear icon for the full sub-window, and a sweep button to clean immediately.
+- Tray: `Settings -> RAM Cleaner` - enable, auto-start with AntiAFK, mode radios, interval and limit dialogs.
 - CLI: `--ram-cleaner on|off`, `--ram-cleaner-mode time|smart|hybrid|disabled`, `--ram-cleaner-interval <sec>`, `--ram-cleaner-limit <mb>`, one-shot `--ram-clean-now`.
 
 Registry keys: `RamCleanerEnabled` (= _Auto-start with AntiAFK_), `RamCleanerMode`, `RamCleanerInterval`, `RamCleanerLimit`.
 
 ## Auto-start behavior
 
-The saved switch means **"auto-enable when [Anti-AFK starts](AntiAFK-Core-Engine)"**: the cleaner runs only during protection sessions by default. The tray `Utils → Clean Roblox RAM Now` command works anytime.
+The saved switch means **"auto-enable when [Anti-AFK starts](AntiAFK-Core-Engine)"**: the cleaner runs only during protection sessions by default. The `Auto+Utils` runtime toggle and tray `Utils -> Clean Roblox RAM Now` command work anytime without Anti-AFK running.
 
 ## Notes
 

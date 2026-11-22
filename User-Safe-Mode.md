@@ -16,7 +16,7 @@
 | `Legacy` (Keys/Clicks)           | 1              | held keys and mouse buttons (`GetAsyncKeyState` scan) | pauses while any key/button is held   |
 | `Beta` (All Input) - **default** | 2              | any input incl. mouse movement (`GetLastInputInfo`)   | pauses while the PC sees any activity |
 
-- UI: **Advanced → User-Safe Mode** dropdown, tray `Settings → User-Safe Mode`, CLI `--user-safe off|legacy|beta`.
+- UI: **Simple Mode** tile (`User-Safe` dropdown), **Advanced -> User-Safe Mode** dropdown, tray `Settings -> User-Safe Mode`, CLI `--user-safe off|legacy|beta`.
 
 ## How the gate works
 
@@ -34,7 +34,7 @@ flowchart TD
     D -- "Yes" --> F
 ```
 
-The **60-second force limit** guarantees the anti-AFK promise: even if you never stop moving the mouse, the action still fires eventually instead of being skipped forever.
+The **60-second force limit** guarantees the anti-AFK promise: even if you never stop moving the mouse, the action still fires eventually instead of being skipped forever (additionally bounded by `GetMaxSafeWaitMs` so it never pushes past the 19:50 AFK deadline).
 
 ## Activity detection internals
 

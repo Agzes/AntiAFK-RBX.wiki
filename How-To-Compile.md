@@ -72,15 +72,16 @@ Libraries are linked automatically via `#pragma comment(lib, ...)`: `psapi`, `dw
 
 ## Distributing your build
 
-- The binary is statically laid out but uses the **dynamic CRT**: machines without Visual Studio need the [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist), otherwise users get _"MSVCP140.dll is missing"_.
+- `Release|x64` links against the **dynamic CRT** (`/MD`, `MultiThreadedDLL`) and requires the [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) on clean systems, while `Debug|x64` uses `/MTd`. `app.manifest` embeds `asInvoker`, Common-Controls v6, `longPathAware`, and Win10/11 compatibility.
 - Windows SmartScreen may warn on unsigned self-built executables - this is expected.
 - Settings live in the Registry (`HKCU\Software\Agzes\AntiAFK-RBX`), macros in `%APPDATA%\AntiAFK-RBX` - a fresh build picks them up automatically.
 
 ## Troubleshooting
 
-| Problem                                                    | Fix                                                                           |
-| ---------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `MSB8020: build tools for v145 cannot be found`            | retarget the solution to your installed toolset (see note above)              |
-| `C1083: Cannot open include file 'winsdk...'` / SDK errors | install the **Windows 10/11 SDK** component via VS Installer                  |
-| Weird syntax errors around unicode strings                 | open the solution as-is; do not convert/re-save `AntiAFK-RBX.cpp` encodings   |
-| Antivirus flags freshly built exe                          | typical for unsigned input-simulation tools; verify the source you built from |
+| Problem                                                    | Fix                                                                                               |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `MSB8020: build tools for v145 cannot be found`            | retarget the solution to your installed toolset (see note above)                                  |
+| `C1083: Cannot open include file 'winsdk...'` / SDK errors | install the **Windows 10/11 SDK** component via VS Installer                                      |
+| `CheckSourceEncoding` error on build                       | save `.cpp` and `.h` files cleanly (no Cyrillic in `.cpp`; `.rc` uses `#pragma code_page(65001)`) |
+| Weird syntax errors around unicode strings                 | open the solution as-is; do not convert/re-save `AntiAFK-RBX.cpp` encodings                       |
+| Antivirus flags freshly built exe                          | typical for unsigned input-simulation tools; verify the source you built from                     |

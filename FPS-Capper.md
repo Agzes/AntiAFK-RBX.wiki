@@ -15,10 +15,10 @@ Background Roblox clients burn CPU rendering frames nobody sees. The FPS Capper 
 
 ## Two capping modes
 
-| Mode                           | How it limits                                        | Settings                                                                  |
-| ------------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------------- |
-| `Legacy (FPS Target)`          | freezes threads so the game renders ~N FPS           | target 0-60 FPS; presets **3 / 5 / 7 / 10 / 15** or custom                |
-| `Beta (CPU Limit %)` - default | BES-style: freeze for `period x %`, run for the rest | CPU % 1-99 (default **90%**), cycle period 10-200 ms (default **100 ms**) |
+| Mode                      | How it limits                                               | Settings                                                                  |
+| ------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `FPS Target` - default    | freezes threads so the game renders ~N FPS                  | target 0-60 FPS; presets **3 / 5 / 7 / 10 / 15** or custom                |
+| `CPU Limit % (BES-style)` | BES-style: active for `period * pct / 100`, freeze the rest | CPU % 1-99 (default **90%**), cycle period 10-200 ms (default **100 ms**) |
 
 ```mermaid
 flowchart TD
@@ -27,7 +27,7 @@ flowchart TD
     B -- "yes" --> C["Compute duty cycle"]
     C --> D{"Mode?"}
     D -- "FPS" --> E["frame = 1000 / fps work = clamp(0.1*frame, 4..15 ms) freeze = frame - work"]
-    D -- "CPU %" --> F["freeze = period * pct / 100 work = period - freeze"]
+    D -- "CPU %" --> F["freeze = period * (1 - pct / 100) work = period - freeze"]
     E --> G["Refresh target list every >= 300 ms: all RobloxPlayerBeta.exe processes (respect per-instance overrides, skip focused window if Unlock-on-Focus)"]
     F --> G
     G --> H["timeBeginPeriod(1)"]
@@ -39,9 +39,9 @@ Timing precision uses a hybrid sleep (`PreciseSleepMs`): coarse `Sleep()` plus a
 
 ## Where to configure
 
-- Main UI: **Auto+Utils → Auto FPS Capper** toggle configures automatic activation during Anti-AFK sessions; the compact **Toggle FPS Capper** button (play/pause icon next to the gear) toggles capping immediately for the current session; the gear icon opens the settings panel (mode dropdown, FPS preset, CPU %, cycle period, unlock-on-focus).
-- Tray: `Settings → FPS Capper (CPU Limiter)` for the saved configuration (enable, mode, presets, CPU values); the separate session-only toggle in `Utils → Session FPS Capper` toggles it standalone.
-- CLI: `--set-fps-limit <0-60>`, `--fps-cap-mode fps|cpu`, `--fps-cap-cpu-percent <1-99>`, `--fps-cap-cpu-period <10-200>`.
+- Main UI: in **Simple Mode**, the **FPS Capper** tile toggles auto-start on Anti-AFK sessions and its gear button opens a quick settings popup (mode switch, CPU % presets `5%-50%` or FPS presets, `Unlock FPS on focus`, `More settings...`). In **Advanced Mode**, **Auto+Utils -> FPS Capper (CPU Limiter)** configures automatic activation, the compact button toggles capping immediately for the current session, and the gear icon opens the full settings panel.
+- Tray: `Settings -> FPS Capper (CPU Limiter)` for the saved configuration (enable, mode, presets, CPU values); the separate session-only toggle in `Utils -> Session FPS Capper` toggles it standalone.
+- CLI: `--set-fps-limit <0-60>`, `--fps-cap-mode fps|cpu`, `--fps-cap-cpu-percent <1-99>`, `--fps-cap-cpu-period <10-200>`, `--unlock-fps-on-focus [on|off]`.
 
 Registry keys: `FpsLimit`, `CpuLimitMode`, `CpuLimitPercent`, `CpuLimitPeriod`, `UnlockFpsOnFocus`.
 

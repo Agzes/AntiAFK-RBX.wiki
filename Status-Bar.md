@@ -43,7 +43,7 @@ Session-type action messages are suppressed while Anti-AFK is not running.
 
 ## Where to configure
 
-- Main UI: **Advanced → Status Bar*** toggle + inline buttons: pin-to-primary-monitor, top/bottom position, gear for the content panel (`App icon`, `Program name`, five `Events:` toggles).
+- Main UI: **Advanced → Status Bar** toggle + inline buttons: pin-to-primary-monitor, top/bottom position, gear for the content panel (`App icon`, `Program name`, five `Events:` toggles). In **Simple Mode**, Status Bar enforces basic defaults (Follow Cursor, Top placement, all elements and events enabled).
 - Tray (legacy menu): `Settings → Status Bar` with the same sub-options.
 - CLI: `--status-bar on|off`.
 - Registry keys: `StatusBarEnabled`, `StatusBarPrimaryMonitor`, `StatusBarPositionBottom`, `StatusBarShowIcon`, `StatusBarShowBrand`, `StatusBarEventSession/Action/Reconnect/Macro/Ui`.

@@ -46,8 +46,8 @@ Details worth knowing:
 
 ## Where to configure
 
-- Main UI: **Auto+Utils → Grid Roblox*** toggle + gear opens the Grid Settings panel.
-- Tray: `Settings → Auto Grid Roblox*` + `Grid settings...`; manual snap in `Utils`.
+- Main UI: **Auto+Utils → Grid Roblox** toggle + gear opens the Grid Settings panel.
+- Tray: `Settings → Auto Grid Roblox` + `Grid settings...`; manual snap in `Utils`.
 - CLI: `--auto-grid on|off`, one-shot `--utils-grid-snap`.
 - Registry keys: `AutoGrid`, `GridMode`, `GridForceSmall`, `GridAllMonitors`, `GridKeepAspectRatio`, `GridFixedWinW/H`, `GridFixedCols/Rows`, `GridSpacingBetween`, `GridSpacingBorders`.
 

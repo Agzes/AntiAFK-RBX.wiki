@@ -31,11 +31,13 @@ stateDiagram-v2
 | CLI           | `--start-afk`                                                  |
 | Automatically | [Auto-Start Features](Auto-Start-Features)                     |
 
-On **start**: session timer begins, tray icon switches to "running", utils that are set to auto-activate are engaged (opacity, mute, FPS capper, RAM cleaner, reconnect monitor, grid), interval macros may start, and a webhook `Started` event is queued.
+On **start**: checks if any Roblox window is running elevated while AntiAFK-RBX is not (showing an Elevated Roblox UIPI warning prompt), starts the session timer, switches the tray icon to "running", engages auto-enabled utils (when in Advanced Mode), starts interval macros (in Advanced Mode), and queues a `Started` webhook event (when enabled and not in Simple Mode).
 
 On **stop**: the session is finalized into [Statistics](Statistics) (`Total AFK Time`, longest/last session), utils revert, and a webhook `Stopped` event is queued.
 
 > **"Macros Only" guard:** starting with action _Macros Only_ and zero enabled cooldown macros shows a confirmation dialog, because nothing else would be sent to the game.
+>
+> **Focus & input safety:** `TryActivateRobloxWindow` waits `50 ms` after `SW_RESTORE` for minimized windows and falls back to `SwitchToThisWindow` if `SetForegroundWindow` fails; failed windows enter a `pendingFocusRetries` retry queue (with higher pre-action delay on retries). Once a key-down is sent in `AntiAFK_Action`, `KEYEVENTF_KEYUP` is always sent even if focus is lost mid-press. In **Simple Mode**, repeats are forced to `1`, and cooldown/per-instance macros and `AutoReset` are skipped.
 
 ## The main cycle
 

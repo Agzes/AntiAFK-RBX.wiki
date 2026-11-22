@@ -20,7 +20,7 @@ flowchart TD
 ## App does not start
 
 **`MSVCP140.dll` / `VCRUNTIME140.dll` is missing**
-Install the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) (x64). Screenshot of the classic error: [Errors With Run](Errors-With-Run).
+Install [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) (x64) - see [Errors With Run](Errors-With-Run).
 
 **Nothing appears at all (no window, no tray icon)**
 
@@ -30,13 +30,13 @@ Install the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/e
 
 ## Actions do nothing
 
-| Symptom                                 | Cause                                                                                                                             | Fix                                                                                          |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Character never moves                   | Roblox is in **exclusive fullscreen**                                                                                             | switch the game to _Windowed_ / _Borderless_                                                 |
-| Some windows skipped                    | [Skip Active](Auto-Start-Features) sees recent keyboard input, or per-instance Anti-AFK off in [Instance Manager](Multi-Instance) | intended behavior; adjust toggles                                                            |
-| Keys land but game ignores them         | game keybinds remapped (`I/O` zoom, etc.)                                                                                         | pick another [action](AntiAFK-Actions)                                                       |
-| Works manually, not automatically       | Roblox running **as administrator**, app is not                                                                                   | run both at the same elevation - Windows (UIPI) blocks simulated input into elevated windows |
-| Everything dimmed, settings unclickable | [Simple Mode](Main-UI) is on                                                                                                      | General → Simple Mode toggle                                                                 |
+| Symptom                             | Cause                                                                                                                             | Fix                                                                                                         |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Character never moves               | Roblox is in **exclusive fullscreen**                                                                                             | switch the game to _Windowed_ / _Borderless_                                                                |
+| Some windows skipped                | [Skip Active](Auto-Start-Features) sees recent keyboard input, or per-instance Anti-AFK off in [Instance Manager](Multi-Instance) | intended behavior; adjust toggles                                                                           |
+| Keys land but game ignores them     | game keybinds remapped (`I/O` zoom, etc.)                                                                                         | pick another [action](AntiAFK-Actions)                                                                      |
+| Works manually, not automatically   | Roblox running **as administrator**, app is not                                                                                   | Start shows an Elevated Roblox warning prompt; run both at the same elevation - Windows (UIPI) blocks input |
+| Only 8 tiles visible, no 6-tab menu | [Simple Mode](Main-UI) is active (default)                                                                                        | click **Advanced Mode** in the top-right header                                                             |
 
 ## "Roblox window not found"
 
