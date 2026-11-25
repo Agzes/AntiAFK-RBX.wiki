@@ -45,11 +45,11 @@ Shown once on first launch (`FirstWelcomeShown`), reopenable anytime via tray `S
 
 ## About dialog
 
-Opened from the tray links submenu. Contains the version, description, MIT license note, animated **Check for Updates** line (gray = checking, orange = update found, teal = up to date, red = error), and GitHub / SourceForge buttons.
+Opened from the tray links submenu or by clicking the app icon in the title bar. Contains the version, description, MIT license note, animated **Check for Updates** line (gray = checking, orange = update found, teal = up to date, red = error), and GitHub / SourceForge buttons.
 
 ## Welcome to v4 & Preview build info
 
-When upgrading from **v3.x**, v4.0.0 auto-opens the **Welcome to AntiAFK-RBX v4** changelog overlay once (`V4WelcomeShown` detects existing v3 registry keys like `FishstrapSupport` / `TutorialShown`), and it can be reopened anytime from `Tray -> AntiAFK-RBX by Agzes -> What's New in v4` or by clicking `v.4.0.0 • Stable` in the footer. Pre-release builds also show a `PREVIEW` badge in the title bar and auto-open an _About this build_ overlay once per version (`PreviewAlphaNotify` flag).
+When upgrading from **v3.x**, v4.x auto-opens the **Welcome to AntiAFK-RBX v4** changelog overlay once (`V4WelcomeShown` detects existing v3 registry keys like `FishstrapSupport` / `TutorialShown`), and it can be reopened anytime from `Tray -> AntiAFK-RBX by Agzes -> What's New in v4` or by clicking `v.4.1.0 • Stable` in the footer. Pre-release builds also show a `PREVIEW` badge in the title bar and auto-open an _About this build_ overlay once per version (`PreviewAlphaNotify` flag).
 
 ---
 

@@ -6,7 +6,7 @@
 
 ## Overview
 
-The main window is a single custom-drawn dark panel (380x520, acrylic blur, rounded corners). Everything is rendered with GDI+ - no standard controls - with smooth frame-rate-independent animations. Closing the window hides it to the tray; it never exits.
+The main window is a single custom-drawn dark panel (380x520, acrylic blur, rounded corners). Everything is rendered with GDI+ - no standard controls - with smooth frame-rate-independent animations. The custom title bar includes **Activity Log** (left), the app icon (`About` tooltip + click to open About), **Search** (right), and **Close** (left-click hides to tray, right-click minimizes).
 
 ## Pages
 
@@ -39,7 +39,7 @@ _Note: In Auto+Utils, main row toggles configure automatic engagement upon Anti-
 
 ### Page 3 - Advanced
 
-`User Interface` row (gear opens the interface preferences panel: splash, acrylic, animations, notifications, on-top, corners, hide General rows) • `Status Bar` (+pin-to-primary-monitor, top/bottom, settings gear) • `Custom Process Search` (+names gear + exclude-builtin) • `User-Safe Mode` dropdown • `Action Delays & Repeats` row • `Hotkey` row (combo + pencil + enable switch) • `Switch to Simple Mode` row • red **Reset All Settings** button.
+`User Interface` row (gear opens the interface preferences panel: splash, acrylic, animations, notifications, on-top, corners, hide General rows; `mini` toggles Mini Widget) • `Status Bar` (+pin-to-primary-monitor, top/bottom, settings gear) • `Custom Process Search` (+names gear + exclude-builtin) • `User-Safe Mode` dropdown • `Action Delays & Repeats` row • `Hotkeys` row (off by default; opens 4 global hotkeys panel) • `Crash Watchdog` toggle (off by default, Advanced-only) • `Mini Widget` row (toggle + gear -> 9-toggle panel) • `Switch to Simple Mode` row • red **Reset All Settings** button.
 
 The former Advanced dropdowns moved into their own sub-windows: **Multi-Instance Delay** (gear on the General page Multi-Instance row), **RAM Cleaner** and **Reconnect Interval** (gear icons on the Auto+Utils page).
 
@@ -55,19 +55,23 @@ Enable toggle → URL input → `Paste | Clear | Send Test` → scrollable event
 
 Panels slide over the content with a crossfade; the Start button morphs into `BACK`.
 
-| Panel                   | Opens from                    | Contains                                                                                                                                              |
-| ----------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Grid Settings           | Page 1 gear / tray            | mode dropdown (Auto fit / fixed size / columns / rows / width / height), spacing, force-small, all-monitors, 4:3 ratio, grid [hotkey](Global-Hotkeys) |
-| Multi-Instance Delay    | General gear / tray           | presets 0-10 s or custom ms pause between windows                                                                                                     |
-| RAM Cleaner             | Page 1 gear / tray            | mode dropdown, cycle time, RAM limit                                                                                                                  |
-| Reconnect Interval      | Page 1 gear / tray            | Off (main cycle) / 30 s - 10 min / custom seconds                                                                                                     |
-| User Interface          | Page 3 gear                   | 6 toggles: Disable Splash-Screen / Acrylic Blur / UI Animations / Tray Notifications, Keep Window On Top, Disable Rounded Corners                     |
-| Status Bar Settings     | Page 3 gear                   | icon/brand + 5 event toggles                                                                                                                          |
-| Action Delays & Repeats | General gear / Advanced       | preset + 4 numeric dropdowns                                                                                                                          |
-| FPS Capper              | Page 1 gear                   | mode, FPS preset, CPU %, period, unlock-on-focus                                                                                                      |
-| Timings                 | General row                   | live countdowns & counters                                                                                                                            |
-| Welcome / Preview info  | auto once on v4 / pre-release | v4.0.0 changelog / build notes, known issues, links                                                                                                   |
-| Macros wizard           | General -> Macros             | record flow ([Macros](Macros))                                                                                                                        |
+| Panel                   | Opens from                    | Contains                                                                                                                                                     |
+| ----------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Grid Settings           | Page 1 gear / tray            | mode dropdown (Auto fit / fixed size / columns / rows / width / height), spacing, force-small, all-monitors, 4:3 ratio, grid [hotkey](Global-Hotkeys)        |
+| Multi-Instance Delay    | General gear / tray           | presets 0-10 s or custom ms pause between windows                                                                                                            |
+| RAM Cleaner             | Page 1 gear / tray            | mode dropdown, cycle time, RAM limit                                                                                                                         |
+| Reconnect Interval      | Page 1 gear / tray            | Off (main cycle) / 30 s - 10 min / custom seconds                                                                                                            |
+| User Interface          | Page 3 gear                   | 9 toggles: Disable Splash-Screen / Acrylic Blur / UI Animations / Tray Notifications, Keep Window On Top, Disable Rounded Corners, Hide General texts/switch |
+| Hotkeys                 | Page 3 row                    | 4 global hotkeys (Start/Stop, Grid Snap, Cycle Focus, Show/Hide) with enable toggles and key capture                                                         |
+| Mini Widget             | Page 3 gear                   | 9 toggles for visible elements, position saving, and startup open; compact floating strip                                                                    |
+| Activity Log            | Title bar (left)              | live session/action/reconnect/watchdog log                                                                                                                   |
+| Search                  | Title bar (right)             | quick settings search with jump & highlight                                                                                                                  |
+| Status Bar Settings     | Page 3 gear                   | icon/brand + 5 event toggles                                                                                                                                 |
+| Action Delays & Repeats | General gear / Advanced       | preset + 4 numeric dropdowns                                                                                                                                 |
+| FPS Capper              | Page 1 gear                   | mode, FPS preset, CPU %, period, unlock-on-focus                                                                                                             |
+| Timings                 | General row                   | live countdowns & counters                                                                                                                                   |
+| Welcome / Preview info  | auto once on v4 / pre-release | v4.1.0 changelog / build notes, known issues, links                                                                                                          |
+| Macros wizard           | General -> Macros             | record flow ([Macros](Macros))                                                                                                                               |
 
 ## Simple Mode
 
@@ -77,7 +81,7 @@ Simple Mode is enabled **by default** on fresh installs (`SimpleMode = 1`) and r
 - **Top row**: **Interval** and **Action** dropdown cards (excluding `Macros Only`).
 - **Grid tiles**: **Multi-Instance Bypass** (with clickable mutex status badge), **Auto-Reconnect**, **FPS Capper** (gear opens quick settings popup), **RAM Cleaner** (gear opens quick settings popup), **Skip Active**, and **User-Safe** (`Off` / `Legacy` / `Beta` dropdown).
 - **Bottom area**: **Update Available** (when present), **Announcement / Join our Discord** banner, and the shared bottom bar (`Wiki`, version / live status, `Support`, `Start`/`Stop`).
-- **Advanced feature pause**: Switching into Simple Mode pauses active Advanced-only features (`Auto-start`, `Auto Reset`, `Hide/Show`, `Opacity`, `Grid`, `Auto-Mute`, `Do Not Sleep`, `Discord Webhook`, `Interval Macros`, `Macros Only`, `I Can Forget`) without erasing their saved settings, and prompts with a confirmation list if any of them are enabled.
+- **Advanced feature pause**: Switching into Simple Mode pauses active Advanced-only features (`Auto-start`, `Auto Reset`, `Hide/Show`, `Opacity`, `Grid`, `Auto-Mute`, `Do Not Sleep`, `Discord Webhook`, `Interval Macros`, `Macros Only`, `I Can Forget`, `Crash Watchdog`) without erasing their saved settings, and prompts with a confirmation list if any of them are enabled.
 
 ## Legacy UI mode
 
@@ -85,7 +89,7 @@ Simple Mode is enabled **by default** on fresh installs (`SimpleMode = 1`) and r
 
 ## Design internals
 
-- **Dark theme everywhere:** immersive dark title bars via `DwmSetWindowAttribute`, dark native menus (`SetPreferredAppMode`), custom-drawn message boxes, acrylic backdrop.
+- **Dark theme everywhere:** immersive dark title bars via `DwmSetWindowAttribute`, dark native menus (`SetPreferredAppMode`), custom-drawn dropdown popups (`ShowCustomComboPopup`) across all selectors, custom-drawn message boxes, acrylic backdrop.
 - **Animations:** exponential smoothing scaled by measured frame time - identical feel on 30/60/144 Hz displays, including animated crossfades between Simple Mode and Advanced Mode.
 - **DPI:** process uses `GDI-Scaled` DPI awareness (`SetProcessDpiAwarenessContext((HANDLE)-5)`); main UI fonts and layout scale from system DPI (`GetDpiForSystem`), while the Status Bar scales per monitor (`GetDpiForMonitor`).
 - **Help:** every row/tile has a `?` chip opening an explanation dialog - the docs live inside the app too.
